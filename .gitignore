@@ -1,0 +1,18 @@
+# Ambiente virtual Python
+venv/
+.venv/
+env/
+
+# Dados baixados (CIFAR-10)
+data/
+cifar-10-batches-py/
+*.tar.gz
+
+# Cache e arquivos temporários do Python / Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Arquivos de sistema operacional
+.DS_Store
+Thumbs.db
