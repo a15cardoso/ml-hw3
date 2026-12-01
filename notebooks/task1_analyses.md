@@ -1,5 +1,7 @@
 # Task 1 — CNN and MLP on CIFAR-10
 
+**Authors:** Amanda Sousa / Mariana Montoya / Yair Ulmayev
+
 ## 1.1 Code Structure & Architectural Compliance
 
 ### Code organization
