@@ -1,0 +1,2 @@
+model,selected_configuration,epochs,test_loss,test_accuracy,parameters,parameter_bytes_float32,state_dict_bytes,final_training_seconds,cross_validation_training_seconds_best_fold
+cnn,"{'channels': (48, 96), 'learning_rate': 0.0005, 'weight_decay': 0.0001}",4,1.0177448421478272,0.6477,148282,593128,604809,641.0207732999697,912.1888678999967

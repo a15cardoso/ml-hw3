@@ -1,0 +1,2 @@
+model,selected_configuration,epochs,test_loss,test_accuracy,parameters,parameter_bytes_float32,state_dict_bytes,final_training_seconds,cross_validation_training_seconds_best_fold
+mlp,"{'hidden_sizes': (512, 256), 'learning_rate': 0.0005, 'weight_decay': 0.0001}",5,1.348251237487793,0.5289,1707274,6829096,6831893,72.5254152000416,65.28733949997695
