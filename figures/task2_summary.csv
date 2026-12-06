@@ -1,0 +1,6 @@
+run,label,parameters,state_dict_mib,dropout,weight_decay,epochs,overfitting_onset_epoch,min_validation_loss,final_validation_loss,best_validation_accuracy,final_train_accuracy,final_validation_accuracy,final_accuracy_gap,test_accuracy_last_epoch,test_accuracy_best_validation_epoch,seconds_per_epoch
+baseline,Baseline CNN (Task 1),148282,0.58,0.0,0.0,20,6,0.6965,0.7401,0.7608,0.8552,0.7588,0.0964,0.7486,0.7533,117.3
+large,Large CNN,3298682,12.6,0.0,0.0,20,7,0.6436,1.1276,0.8136,0.982,0.7796,0.2024,0.7774,0.7827,99.2
+large_dropout,Large CNN + Dropout (p=0.5),3298682,12.6,0.5,0.0,20,,0.5242,0.5463,0.8246,0.8633,0.8142,0.0491,0.8152,0.8153,112.0
+large_weight_decay,Large CNN + Weight decay (λ=0.0005),3298682,12.6,0.0,0.0005,20,5,0.598,0.7884,0.8112,0.9748,0.8032,0.1716,0.7974,0.7881,101.2
+large_weight_decay_strong,Large CNN + Weight decay (λ=0.005),3298682,12.6,0.0,0.005,20,8,0.5766,0.5929,0.8094,0.9109,0.8094,0.1015,0.8051,0.8009,83.6
