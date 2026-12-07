@@ -1,0 +1,5 @@
+run,label,parameters,state_dict_mib,test_accuracy_last_epoch,test_accuracy_best_validation_epoch,epochs,min_validation_loss,best_validation_accuracy,final_train_accuracy,final_validation_accuracy,seconds_per_epoch
+resnet20,ResNet-20,269722,1.07,0.7219,0.7068,20,0.848,0.7314,0.9635,0.7314,77.4
+plain20,Plain-20 (no skip connections),269722,1.07,0.7307,0.7154,20,0.7723,0.7374,0.9363,0.7358,72.5
+mlp,MLP (Task 1),1707274,6.52,0.5518,0.5489,20,1.3159,0.558,0.7759,0.5514,27.6
+cnn,CNN (Task 1),148282,0.58,0.7486,0.7533,20,0.6965,0.7608,0.8552,0.7588,117.3
