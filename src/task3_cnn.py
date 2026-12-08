@@ -26,7 +26,12 @@ def set_seed(seed=42):
 
 set_seed(42)
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-os.makedirs("task3_figures", exist_ok=True)
+
+# Paths relative to this file, so the script works from any folder:
+# figures go to src/task3_figures/ and the dataset is shared with the other tasks in data/.
+FIG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "task3_figures")
+DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
+os.makedirs(FIG_DIR, exist_ok=True)
 
 CIFAR10_CLASSES = (
     'airplane', 'automobile', 'bird', 'cat', 'deer',
@@ -46,7 +51,7 @@ def visualize_augmentations():
     Demonstrates each required transformation on a single CIFAR-10 sample:
     Random Crop, Rotation, Zoom/Resize, Horizontal Flip, and Vertical Flip.
     """
-    raw_dataset = torchvision.datasets.CIFAR10(root='./data', train=True, download=True)
+    raw_dataset = torchvision.datasets.CIFAR10(root=DATA_DIR, train=True, download=True)
 
     # Pick a clear image (e.g., index 4 is an automobile, index 6 is a bird, index 7 is a horse)
     sample_img, label_idx = raw_dataset[7]
@@ -56,8 +61,8 @@ def visualize_augmentations():
     individual_transforms = {
         "Original": transforms.Compose([]),
         "Random Crop\n(Pad=4, 32x32)": transforms.RandomCrop(32, padding=4),
-        "Rotation\n(±25 degrees)": transforms.RandomRotation(degrees=(25, 25)),
-        "Zoom / Resize\n(Scale 0.6-0.8)": transforms.RandomResizedCrop(32, scale=(0.6, 0.75)),
+        "Rotation\n(25 degrees)": transforms.RandomRotation(degrees=(25, 25)),
+        "Zoom / Resize\n(Scale 0.6-0.75)": transforms.RandomResizedCrop(32, scale=(0.6, 0.75)),
         "Horizontal Flip": transforms.RandomHorizontalFlip(p=1.0),
         "Vertical Flip": transforms.RandomVerticalFlip(p=1.0),
     }
@@ -73,8 +78,8 @@ def visualize_augmentations():
         ax.axis('off')
 
     plt.tight_layout()
-    plt.savefig("task3_figures/augmentation_examples.png", dpi=300)
-    plt.show()
+    plt.savefig(os.path.join(FIG_DIR, "augmentation_examples.png"), dpi=300)
+    plt.close(fig)
 
 
 # ==========================================
@@ -101,13 +106,13 @@ def get_dataloaders(batch_size=128):
     ])
 
     train_set_plain = torchvision.datasets.CIFAR10(
-        root='./data', train=True, download=True, transform=transform_plain
+        root=DATA_DIR, train=True, download=True, transform=transform_plain
     )
     train_set_aug = torchvision.datasets.CIFAR10(
-        root='./data', train=True, download=True, transform=transform_augmented
+        root=DATA_DIR, train=True, download=True, transform=transform_augmented
     )
     test_set = torchvision.datasets.CIFAR10(
-        root='./data', train=False, download=True, transform=transform_plain
+        root=DATA_DIR, train=False, download=True, transform=transform_plain
     )
 
     loader_plain = DataLoader(train_set_plain, batch_size=batch_size, shuffle=True, num_workers=2)
@@ -273,8 +278,8 @@ def plot_comparison_results(hist_plain, hist_aug, y_true, pred_plain, pred_aug):
     axes[1].grid(True, alpha=0.3)
 
     plt.tight_layout()
-    plt.savefig("task3_figures/training_comparison.png", dpi=300)
-    plt.show()
+    plt.savefig(os.path.join(FIG_DIR, "training_comparison.png"), dpi=300)
+    plt.close(fig)
 
     # --- Figure 2: Side-by-Side Confusion Matrices ---
     cm_plain = confusion_matrix(y_true, pred_plain, normalize='true') * 100
@@ -295,8 +300,8 @@ def plot_comparison_results(hist_plain, hist_aug, y_true, pred_plain, pred_aug):
     axes[1].set_ylabel('True Label')
 
     plt.tight_layout()
-    plt.savefig("task3_figures/confusion_matrices.png", dpi=300)
-    plt.show()
+    plt.savefig(os.path.join(FIG_DIR, "confusion_matrices.png"), dpi=300)
+    plt.close(fig)
 
     # --- Figure 3: Per-Class Accuracy Bar Chart ---
     class_acc_plain = cm_plain.diagonal()
@@ -318,8 +323,8 @@ def plot_comparison_results(hist_plain, hist_aug, y_true, pred_plain, pred_aug):
     ax.grid(axis='y', alpha=0.3)
 
     plt.tight_layout()
-    plt.savefig("task3_figures/per_class_accuracy.png", dpi=300)
-    plt.show()
+    plt.savefig(os.path.join(FIG_DIR, "per_class_accuracy.png"), dpi=300)
+    plt.close(fig)
 
 
 # ==========================================

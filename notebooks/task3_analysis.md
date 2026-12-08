@@ -7,7 +7,7 @@
 ### Code organization
 
 * [`task3_cnn.py`](../src/task3_cnn.py) implements the visual demonstration of individual geometric transformations, constructs both unaugmented and augmented CIFAR-10 data loaders, defines the convolutional architecture, and runs the comparative training and evaluation routines.
-* All experiments normalize RGB channels using the fixed CIFAR-10 training-set statistics: means `(0.4914, 0.4822, 0.4465)` and standard deviations `(0.2023, 0.1994, 0.2010)`.
+* All experiments normalize RGB channels with means `(0.4914, 0.4822, 0.4465)` (the CIFAR-10 training-set channel means) and standard deviations `(0.2023, 0.1994, 0.2010)`, a commonly used set of constants. These standard deviations are smaller than the values computed over all training pixels of each channel, `(0.2470, 0.2435, 0.2616)`, which are used in Tasks 1, 2, and 4. This only rescales the inputs slightly and is applied identically to both runs, so it does not affect the comparison in this task.
 * Output figures are automatically exported to [`task3_figures/`](../src/task3_figures/) at 300 DPI, including the sample transformation grid (`augmentation_examples.png`), training curves (`training_comparison.png`), confusion matrices (`confusion_matrices.png`), and per-class accuracy comparison (`per_class_accuracy.png`).
 
 ### Augmentation transformations
@@ -15,7 +15,7 @@
 To evaluate the effect of geometric data augmentation on generalization, five spatial transformations were implemented using `torchvision.transforms` and demonstrated on a sample image (`horse`):
 
 1. **Random Crop:** `RandomCrop(32, padding=4)` pads the `32 × 32` image with 4 pixels on all borders and extracts a random `32 × 32` patch, introducing translation invariance.
-2. **Rotation:** `RandomRotation(degrees=15)` (visualized at `±25°` for clarity) rotates the image around its center to simulate orientation variance.
+2. **Rotation:** `RandomRotation(degrees=15)` (shown in the figure at a fixed `25°` for clarity) rotates the image around its center to simulate orientation variance.
 3. **Zoom / Resize:** `RandomResizedCrop(32, scale=(0.8, 1.0))` (visualized at `scale=(0.6, 0.75)`) crops a sub-region and resizes it back to `32 × 32`, simulating scale changes.
 4. **Horizontal Flip:** `RandomHorizontalFlip(p=0.5)` mirrors the image along the vertical axis, preserving semantic class identity for natural objects.
 5. **Vertical Flip:** `RandomVerticalFlip(p=0.1)` inverts the image upside-down; applied with low probability (`p=0.1`) during training because upside-down orientations are rare in natural test images.
@@ -34,7 +34,7 @@ Conv2d(3, 32, 3×3, pad=1) → BatchNorm2d → ReLU
 → Flatten → Linear(8192, 256) → ReLU → Dropout(0.3) → Linear(256, 10)
 ```
 
-Both models were initialized identically (`seed=42`) and trained on the 50,000-image CIFAR-10 training split for **20 epochs** with batch size `128`, cross-entropy loss, the Adam optimizer (`lr=0.001`), and a `CosineAnnealingLR` schedule (`T_max=20`). The 10,000-image test set remained strictly unaugmented and was evaluated after each epoch. The recorded run conditions were CPU, with virtually identical compute times across both regimes (~1.8% runtime overhead for on-the-fly CPU augmentations).
+Both models were initialized identically (`seed=42`) and trained on the 50,000-image CIFAR-10 training split for **20 epochs** with batch size `128`, cross-entropy loss, the Adam optimizer (`lr=0.001`), and a `CosineAnnealingLR` schedule (`T_max=20`). The 10,000-image test set remained strictly unaugmented and was evaluated after each epoch only to draw the learning curves; it was not used to choose any setting or epoch, and the accuracies we report are from the final epoch (which was also the best test epoch for both runs). The recorded run conditions were CPU, with virtually identical compute times across both regimes (~1.8% runtime overhead for on-the-fly CPU augmentations).
 
 ## 3.2 Performance Comparison: With vs. Without Augmentation
 
@@ -71,7 +71,7 @@ To examine how data augmentation altered decision boundaries across individual o
   2. True **`bird`** misclassified as **`frog`**: **13.8%** (up from **4.2%** without augmentation).
   3. True **`deer`** misclassified as **`frog`**: **13.5%** (up from **2.0%** without augmentation).
 
-## Appendix A: Per-Class Test Accuracy Breakdown
+## Appendix C: Task 3 Per-Class Test Accuracy Breakdown
 
 Values represent class-wise recall (diagonal entries of the normalized confusion matrices) evaluated on the 1,000 test images per class.
 

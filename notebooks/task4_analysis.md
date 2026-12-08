@@ -111,7 +111,7 @@ Among the convolutional networks, our simple four-layer CNN from Task 1 is still
 
 **What we learned.** Skip connections do exactly what they are designed to do: the same network with the same parameters becomes easier to train, and the learning signal gets a shortcut through the network. At only 20 layers, though, a plain network is not yet hard to train, so the faster optimization turned into faster overfitting rather than better test accuracy. ResNets are a tool for going *deep*, and they pay off when depth is needed and the training procedure (augmentation, regularization, longer schedules) can use it. For a small dataset trained for a short time without augmentation, a wider and shallower CNN was the better choice.
 
-## Appendix C: Task 4 Results
+## Appendix D: Task 4 Results
 
 All runs: 45,000 / 5,000 train/validation split, 20 epochs, Adam with learning rate `0.0005`, batch size 128, no weight decay, no augmentation.
 

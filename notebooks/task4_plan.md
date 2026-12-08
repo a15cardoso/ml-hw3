@@ -71,14 +71,14 @@ The checkpoints are small, so they are committed to GitHub: anyone on the team c
 3. `task4_gradient_norms.png`: first-layer gradient norm per epoch, ResNet vs plain.
 4. `task4_comparison.png`: test accuracy vs number of parameters for MLP, CNN, Plain-20, and ResNet-20.
 
-## 7. Report outline — `notebooks/task4_analyses.md`
+## 7. Report outline — `notebooks/task4_analysis.md`
 
 - 4.1 What a ResNet is: degradation problem, residual learning, why 1 + F′(x) helps gradients
 - 4.2 Architecture and diagram
 - 4.3 Setup (same protocol as Task 2)
 - 4.4 ResNet vs Plain: do the skip connections matter?
 - 4.5 ResNet vs our MLP and CNN: accuracy, parameters, speed, memory
-- Appendix C: full results table
+- Appendix D: full results table
 
 ## 8. Steps
 
